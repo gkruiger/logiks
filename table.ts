@@ -229,7 +229,6 @@ export class Table {
         
         this.engine.addConstraint(
           new MaxSymbolsCountConstraint(
-            this.engine,
             groupVariables,
             inputCOnstraintDiagonalDown.symbols,
             inputCOnstraintDiagonalDown.maxFilledCells, 
@@ -267,7 +266,6 @@ export class Table {
         
         this.engine.addConstraint(
           new MaxSymbolsCountConstraint(
-            this.engine,
             groupVariables,
             inputCOnstraintDiagonalUp.symbols,
             inputCOnstraintDiagonalUp.maxFilledCells, 
