@@ -1,13 +1,20 @@
-import { type InputConstraintRow, type InputConstraintColumn, type InputConstraintDiagonalDown, type InputConstraintDiagonalUp, Engine } from '../engine_old.ts'
+import { Engine } from '../engine.ts'
+import { 
+  Table, 
+  type InputConstraintRow, 
+  type InputConstraintColumn,
+  type InputConstraintDiagonalDown,
+  type InputConstraintDiagonalUp
+} from '../table.ts'
 
-class Queens {
+export class Queens {
 
   constructor(queens: number) {
     
     const emptyCell = ' '
     const queen = 'Q'
 
-    const table = [...Array(queens)].map(e => Array(queens).fill(undefined))
+    const data = [...Array(queens)].map(e => Array(queens).fill(undefined))
     const domain = [emptyCell, queen]
 
     let rowConstraints: InputConstraintRow[] = []    
@@ -52,18 +59,18 @@ class Queens {
 
     let engine = new Engine()
 
-    engine.setTable({
-      table: table,
-      domain: domain,
-      rowConstraints: rowConstraints,
-      columnConstraints: columnConstraints,
-      diagonalDownConstraints: diagonalDownConstraints,
-      diagonalUpConstraints: diagonalUpConstraints
+    const table = new Table({
+      engine: engine,
+      data: data,
+      domain: domain, 
+      inputConstraintsRow: rowConstraints,
+      inputConstraintsColumn: columnConstraints,
+      inputCOnstraintsDiagonalDown: diagonalDownConstraints,
+      inputCOnstraintsDiagonalUp: diagonalUpConstraints
     })
-
+ 
     engine.solve()
+
+    return table.getSolution()
   }
-
 }
-
-const queens = new Queens(8)
