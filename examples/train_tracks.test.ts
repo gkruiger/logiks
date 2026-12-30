@@ -4,7 +4,7 @@ import { TrainTrack } from './train_tracks'
 
 test('Train Tracks', () => {
 
-  const solutionFound = new TrainTrack([
+  const solutionFound = TrainTrack([
     [   ,   ,   ,   ,   ,],
     ['╝',   ,   ,   ,   ,],
     [   ,   ,   ,'═',   ,],

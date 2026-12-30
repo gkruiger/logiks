@@ -16,8 +16,8 @@ engine.addVariable({name: 'A', domain: domain})
 engine.addVariable({name: 'B', domain: domain})
 engine.addVariable({name: 'C', domain: domain})
 
-engine.addConstraint(new DistinctValuesConstraint(engine, ['A', 'B', 'C']))
-engine.addConstraint(new GreaterThanConstraint(engine, 'A', 'B'))
+engine.addConstraint(new DistinctValuesConstraint(['A', 'B', 'C']))
+engine.addConstraint(new GreaterThanConstraint('A', 'B'))
 
 engine.solve()
 
@@ -66,7 +66,7 @@ Tries to solve the the variables. Returns true if a solution is found, otherwise
 engine.addVariable({name: 'A', domain: [1, 2, 3]})
 engine.addVariable({name: 'B', domain: [1, 2, 3]})
 
-engine.addConstraint(new DistinctValuesConstraint(engine, ['A', 'B']))
+engine.addConstraint(new DistinctValuesConstraint(['A', 'B']))
 
 engine.solve()
 
@@ -76,6 +76,17 @@ console.log(engine.getDomain('B')) // [2]
 
 The engine stops looking after the first solution is found.
 If a solution is found, the domains of the variables are set accordingly.
+
+### setDomain(variableName: string, domain: Domain): void
+Sets the domain of the variable. An error is thrown if the variable is unknown.
+
+```ts
+engine.addVariable({name: 'A', domain: [1, 2, 3]})
+console.log(domain) // [1, 2, 3]
+engine.setDomain('A', ['A', 'B', 'C'])
+console.log(domain) // ['A', 'B', 'C']
+
+```
 
 ### getDomain(variableName: string): Domain
 Returns the domain of the variable. An error is thrown if the variable is unknown.
@@ -109,7 +120,7 @@ const domainAfterReset = engine.getDomain('A') // Error, variable unknown
 ## Concepts 
 
 ### Variable
-A variable in Logiks has a name an a domain. The name of a variable is a string. There are no limitations to what the string should or should not contain. 
+A variable in Logiks has a name and a domain. The name of a variable is a string. There are no limitations to what the string should or should not contain. 
 ```ts
 engine.addVariable({name: 'A', domain: [1, 2, 3]}) // This is fine
 engine.addVariable({name: 'L🌀G!Ҡ⚡', domain: [1, 2, 3]}) // This is also perfectly fine
@@ -123,11 +134,11 @@ engine.addVariable({name: 'A', domain: [1, 2, 3]}) // Error
 ```
 
 ### Domain
-A domain in Logiks is an array of numbers or strings.
+A domain in Logiks is an array.
 ```ts
 engine.addVariable({name: 'A', domain: [1, 2, 3]}) // This is fine
 engine.addVariable({name: 'B', domain: ['one', 'two', 'three']}) // This is also perfectly fine
-engine.addVariable({name: 'C', domain: [1, '2', 'three']}) // Typescript complains
+engine.addVariable({name: 'C', domain: [1, '2', true]}) // Also fine
 ```
 
 A domain can't be empty. Adding a variable with an empty domain throws an error.
@@ -135,25 +146,138 @@ A domain can't be empty. Adding a variable with an empty domain throws an error.
 engine.addVariable({name: 'A', domain: [1, 2, 3]}) // This is fine
 engine.addVariable({name: 'B', domain: []}) // Throws an error
 ```
+
 ### Constraint
 Logiks provides the following constraints.
 
-You can write your own constraints by implementing AbstractConstraint.
+You can write your own constraints by implementing the AbstractConstraint class.
 
 #### Distinct values
+Makes sure that in a group of variables, every value of a varialble is a different value.
+
+```ts
+const domain = [1, 2, 3]
+engine.addVariable({name: 'A', domain: domain})
+engine.addVariable({name: 'B', domain: domain})
+engine.addVariable({name: 'C', domain: domain})
+
+engine.addConstraint(new DistinctValuesConstraint(['A', 'B', 'C']))
+
+engine.solve()
+
+engine.printVariables()
+// Name: A, domain: 1
+// Name: B, domain: 2
+// Name: C, domain: 3
+```
+
+Examples: [Sudoku](./examples/sudoku.ts) and [Wordoku](./examples/wordoku.ts)
+
 #### Greater than
+Makes sure that one variable is greater than the other one. 
+
+```ts
+const domain = [1, 2, 3]
+engine.addVariable({name: 'A', domain: domain})
+engine.addVariable({name: 'B', domain: domain})
+
+engine.addConstraint(new GreaterThanConstraint('A', 'B'))
+
+engine.solve()
+
+engine.printVariables()
+// Name: A, domain: 2
+// Name: B, domain: 1
+```
+
+Example: [Futoshiki](./examples/futoshiki.ts)
+
 #### Less than
+Makes sure that one variable is less than the other one. 
+
+```ts
+const domain = [1, 2, 3]
+engine.addVariable({name: 'A', domain: domain})
+engine.addVariable({name: 'B', domain: domain})
+
+engine.addConstraint(new LessThanConstraint('A', 'B'))
+
+engine.solve()
+
+engine.printVariables()
+// Name: A, domain: 1
+// Name: B, domain: 2
+```
+
+Example: [Futoshiki](./examples/futoshiki.ts)
+
 #### Symbols count
-#### Run length
-#### If then
+Makes sure that in a group of variables, an exact number of symbols exist.
+
+```ts
+engine.addVariable({name: 'A', domain: [' ', '#']})
+engine.addVariable({name: 'B', domain: [' ', '.']})
+engine.addVariable({name: 'C', domain: ['!', '.']})
+
+engine.addConstraint(new SymbolsCountConstraint(['A', 'B', 'C'], ['#', '!'], 2))
+
+engine.solve()
+
+engine.printVariables()
+// Name: A, domain: ['#']
+// Name: B, domain: [' ']
+// Name: C, domain: ['!']
+```
+
+Example: [Train Tracks](./examples/train_tracks.ts)
+
 #### Maximum Symbols Count
+Makes sure that in a group of variables, a maximum number of symbols exist.
+
+```ts
+engine.addVariable({name: 'A', domain: [' ', '#']})
+engine.addVariable({name: 'B', domain: [' ', '.']})
+engine.addVariable({name: 'C', domain: ['!', '.']})
+
+engine.addConstraint(new SymbolsCountConstraint(['A', 'B', 'C'], ['#', '!'], 1))
+
+engine.solve()
+
+engine.printVariables()
+// Name: A, domain: ['#']
+// Name: B, domain: [' ']
+// Name: C, domain: ['.']
+```
+
+Example: [Train Tracks](./examples/queens.ts)
+
+#### Run length
+Makes sure that in a group of variables, an exact runs of symbols exist. A run is an consecutive occurrence of the same symbol.
+
+```ts
+const domain = [' ', 'X', 'Y']
+engine.addVariable({name: 'A', domain: domain})
+engine.addVariable({name: 'B', domain: [' ', 'Y']})
+engine.addVariable({name: 'C', domain: domain})
+engine.addVariable({name: 'D', domain: domain})
+
+engine.addConstraint(new SymbolsCountConstraint(['A', 'B', 'C', 'D'], ['X', 'Y'], [2, 1]))
+
+engine.solve()
+
+engine.printVariables()
+// Name: A, domain: ['X']
+// Name: B, domain: ['Y']
+// Name: C, domain: [' ']
+// Name: D, domain: ['X']
+```
+
+Example: [Nonogram](./examples/nonogram.ts)
 
 ## Modules
 Logiks supports a few (for now just one) modules that make it much easier to use the engine.
  
 ### Table
-
-## Examples
 
 
 ## Status

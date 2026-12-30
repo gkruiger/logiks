@@ -4,7 +4,7 @@ import { Queens } from './queens'
 
 test('Queens', () => {
 
-  const solutionFound = new Queens(8)
+  const solutionFound = Queens(8)
 
   const solution = [
     [ ' ', ' ', ' ', ' ', ' ', ' ', ' ', 'Q' ],

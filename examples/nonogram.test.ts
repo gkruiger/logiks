@@ -4,7 +4,7 @@ import { Nonogram } from './nonogram'
 
 test('Nonogram', () => {
 
-  const solutionFound = new Nonogram([
+  const solutionFound = Nonogram([
     [ 1, 1 ],
     [ 1 ],
     [ 3 ],

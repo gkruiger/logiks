@@ -4,7 +4,7 @@ import { Sudoku } from './sudoku'
 
 test('Normal', () => {
 
-  const solutionFound = new Sudoku([
+  const solutionFound = Sudoku([
     [ ,  ,  , 1,  , 2,  ,  ,  ,],
     [ , 6,  ,  ,  ,  ,  , 7,  ,],
     [ ,  , 8,  ,  ,  , 9,  ,  ,],

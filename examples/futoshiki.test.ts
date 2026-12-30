@@ -4,7 +4,7 @@ import { Futoshiki } from './futoshiki'
 
 test('Futoshiki', () => {
 
-  const solutionFound = new Futoshiki([
+  const solutionFound = Futoshiki([
     [ ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ',' ' ],
     [ ' ', ' ', ' ', ' ', ' ', ' ', 'v', ' ',' ' ],
     [ ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ',' ' ],

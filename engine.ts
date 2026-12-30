@@ -3,6 +3,10 @@ import { AbstractConstraint } from './abstractConstraint.ts'
 export type Variable = { 
   name: string, 
   domain: Domain,
+  attributes?: {
+    name: string,
+    value: any
+  }[]
 }
 
 export type Domain = any[]
@@ -14,7 +18,7 @@ type SolverState = {
 
 export class Engine {
 
-  private variables: Variable[] = []
+  variables: Variable[] = []
   private constraints: AbstractConstraint[] = []
 
   private guesses: number = 0
@@ -75,7 +79,7 @@ export class Engine {
   }
 
   solve(showStatistics?: boolean): boolean {
-    
+
     const t0 = performance.now()
 
     let solutionFound = this.solveWithoutGuessing()

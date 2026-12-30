@@ -4,7 +4,7 @@ import { Wordoku } from './wordoku'
 
 test('Wordoku', () => {
 
-  const solutionFound = new Wordoku([
+  const solutionFound = Wordoku([
     [   , 'A', 'H',    ,    , 'G', 'B',    ,],
     ['B', 'D',    ,    ,    ,    , 'A', 'F',],
     ['A',    ,    ,    ,    ,    ,    , 'H',],

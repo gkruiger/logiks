@@ -5,52 +5,49 @@ import {
   type InputConstraintColumn 
 } from '../table.ts'
 
-export class Nonogram {
-
-  constructor(rowHints: number[][], columnHints: number[][]) {
+export function Nonogram (rowHints: number[][], columnHints: number[][]) {
     
-    const rows = rowHints.length
-    const columns = columnHints.length
+  const rows = rowHints.length
+  const columns = columnHints.length
 
-    let data = [...Array(rows)].map(e => Array(columns).fill(undefined))
+  let data = [...Array(rows)].map(_e => Array(columns).fill(undefined))
 
-    const filledCell = 'X'
-    const emptyCell = ' '
-    const domain = [filledCell, emptyCell]
+  const filledCell = 'X'
+  const emptyCell = ' '
+  const domain = [filledCell, emptyCell]
 
-    let rowConstraints: InputConstraintRow[] = []    
-    let columnConstraints: InputConstraintColumn[] = []
+  let rowConstraints: InputConstraintRow[] = []    
+  let columnConstraints: InputConstraintColumn[] = []
 
-    for(let r=0; r<rowHints.length; r++) {
-      rowConstraints.push({
-        type: 'runLengths',
-        symbol: filledCell,
-        runLengths: rowHints[r],
-        row: r
-      })
-    }
-
-    for(let c=0; c<columnHints.length; c++) {
-      columnConstraints.push({
-        type: 'runLengths',
-        symbol: filledCell,
-        runLengths: columnHints[c],
-        column: c
-      })
-    }
-
-    let engine = new Engine()
-
-    const table = new Table({
-      engine: engine,
-      data: data,
-      domain: domain, 
-      inputConstraintsRow: rowConstraints,
-      inputConstraintsColumn: columnConstraints,
+  for(let r=0; r<rowHints.length; r++) {
+    rowConstraints.push({
+      type: 'runLengths',
+      symbol: filledCell,
+      runLengths: rowHints[r],
+      row: r
     })
-
-    engine.solve()
-
-    return table.getSolution()
   }
+
+  for(let c=0; c<columnHints.length; c++) {
+    columnConstraints.push({
+      type: 'runLengths',
+      symbol: filledCell,
+      runLengths: columnHints[c],
+      column: c
+    })
+  }
+
+  let engine = new Engine()
+
+  const table = new Table({
+    engine: engine,
+    data: data,
+    domain: domain, 
+    inputConstraintsRow: rowConstraints,
+    inputConstraintsColumn: columnConstraints,
+  })
+
+  engine.solve()
+
+  return table.getSolution()
 }

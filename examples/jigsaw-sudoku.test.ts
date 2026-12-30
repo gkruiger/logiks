@@ -4,12 +4,12 @@ import { Sudoku } from './sudoku'
 
 test('Jigsaw', () => {
 
-  const solutionFound = new Sudoku([
+  const solutionFound = Sudoku([
     [ , 7, 4, 9,  ,  , 3,  ,  ,],
     [8,  , 6, 4, 5, 7,  , 2,  ,],
     [ ,  ,  , 8,  ,  , 7,  , 4,],
     [ , 8,  , 7,  ,  ,  ,  ,  ,],
-    [ ,  ,  ,  ,  , 8,  ,  1  ,],
+    [ ,  ,  ,  ,  , 8,  , 1,  ,],
     [9,  ,  ,  ,  , 4, 6,  ,  ,],
     [ , 3,  , 1, 8, 9, 2,  ,  ,],
     [ ,  , 7,  , 6, 1,  ,  ,  ,],
